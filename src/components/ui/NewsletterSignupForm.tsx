@@ -5,14 +5,29 @@ import { BUTTON, FOCUS } from "@/components/ui/page-kit";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+const ROLE_OPTIONS = [
+  { value: "ecom_founder", label: "Ecommerce founder" },
+  { value: "freelancer", label: "Freelancer" },
+  { value: "agency_owner", label: "Agency owner" },
+];
+
+const FIELD = `w-full rounded-full border border-border-hairline bg-white px-4 py-2 font-body text-base outline-none focus-visible:border-primary ${FOCUS}`;
+
 export function NewsletterSignupForm({
   /** Redirect here on success instead of showing the inline success message. */
   thankYouUrl,
+  /** Also ask for a first name and what the person does. */
+  collectProfile = false,
+  buttonLabel = "Subscribe",
+  buttonBusyLabel = "Subscribing…",
   // TODO: replace with the real consent copy for this list.
   consentLabel = "I agree to receive marketing emails and can unsubscribe at any time.",
   className = "",
 }: {
   thankYouUrl?: string;
+  collectProfile?: boolean;
+  buttonLabel?: string;
+  buttonBusyLabel?: string;
   consentLabel?: string;
   className?: string;
 }) {
@@ -35,6 +50,9 @@ export function NewsletterSignupForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: String(data.get("email") || ""),
+          ...(collectProfile
+            ? { firstName: String(data.get("firstName") || ""), role: String(data.get("role") || "") }
+            : {}),
           consent,
           website: String(data.get("website") || ""),
         }),
@@ -65,18 +83,59 @@ export function NewsletterSignupForm({
 
   return (
     <form onSubmit={handleSubmit} className={`flex flex-col gap-3 ${className}`}>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <input
-          type="email"
-          name="email"
-          required
-          placeholder="you@email.com"
-          className={`flex-1 rounded-full border border-border-hairline bg-white px-4 py-2 font-body text-base outline-none focus-visible:border-primary ${FOCUS}`}
-        />
-        <button type="submit" disabled={status === "submitting"} className={BUTTON}>
-          {status === "submitting" ? "Subscribing…" : "Subscribe"}
-        </button>
-      </div>
+      {collectProfile ? (
+        <>
+          <label className="flex flex-col gap-1.5 font-body text-sm font-semibold">
+            First name
+            <input
+              type="text"
+              name="firstName"
+              required
+              maxLength={60}
+              autoComplete="given-name"
+              placeholder="Your first name"
+              className={`${FIELD} font-normal`}
+            />
+          </label>
+          <label className="flex flex-col gap-1.5 font-body text-sm font-semibold">
+            Email
+            <input
+              type="email"
+              name="email"
+              required
+              autoComplete="email"
+              placeholder="you@email.com"
+              className={`${FIELD} font-normal`}
+            />
+          </label>
+          <label className="flex flex-col gap-1.5 font-body text-sm font-semibold">
+            I am a
+            <select name="role" required defaultValue="" className={`${FIELD} font-normal`}>
+              <option value="" disabled>
+                Choose one
+              </option>
+              {ROLE_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      ) : (
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="you@email.com"
+            className={`flex-1 rounded-full border border-border-hairline bg-white px-4 py-2 font-body text-base outline-none focus-visible:border-primary ${FOCUS}`}
+          />
+          <button type="submit" disabled={status === "submitting"} className={BUTTON}>
+            {status === "submitting" ? buttonBusyLabel : buttonLabel}
+          </button>
+        </div>
+      )}
 
       {/* Honeypot: visually hidden (not type="hidden" or display:none, which
           some bots skip) rather than removed from the tab order entirely. */}
@@ -98,6 +157,12 @@ export function NewsletterSignupForm({
         <p className="font-body text-sm text-red-600" role="alert">
           {message}
         </p>
+      )}
+
+      {collectProfile && (
+        <button type="submit" disabled={status === "submitting"} className={`mt-1 px-5 py-3 ${BUTTON}`}>
+          {status === "submitting" ? buttonBusyLabel : buttonLabel}
+        </button>
       )}
     </form>
   );

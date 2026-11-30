@@ -64,9 +64,14 @@ export default function LeadMagnetPage() {
               Get the free guide
             </h2>
             <p className="mt-3 font-body text-base text-foreground-muted text-pretty">
-              Enter your email and we&rsquo;ll send the download link to your inbox.
+              Tell us a little about you and we&rsquo;ll send the download link to your inbox.
             </p>
-            <NewsletterSignupForm className="mt-8" />
+            <NewsletterSignupForm
+              collectProfile
+              buttonLabel="Send me the guide"
+              buttonBusyLabel="Sending…"
+              className="mt-8"
+            />
           </Reveal>
         </div>
       </Wrap>

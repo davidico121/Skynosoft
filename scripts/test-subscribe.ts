@@ -14,6 +14,46 @@ function test(name: string, fn: () => void) {
 
 // --- validateSubscribePayload -------------------------------------------
 
+test("accepts a first name and a role and returns them cleaned", () => {
+  const result = validateSubscribePayload({
+    email: "alice@example.com",
+    consent: true,
+    firstName: "  Alice   Jane ",
+    role: "agency_owner",
+  });
+  assert.deepEqual(result, {
+    ok: true,
+    email: "alice@example.com",
+    firstName: "Alice Jane",
+    role: "agency_owner",
+  });
+});
+
+test("treats an empty first name and role as not provided", () => {
+  const result = validateSubscribePayload({ email: "alice@example.com", consent: true, firstName: "", role: "" });
+  assert.deepEqual(result, { ok: true, email: "alice@example.com" });
+});
+
+test("rejects a first name that is only spaces", () => {
+  const result = validateSubscribePayload({ email: "alice@example.com", consent: true, firstName: "   " });
+  assert.deepEqual(result, { ok: false, reason: "invalid_first_name" });
+});
+
+test("rejects a first name over 60 characters", () => {
+  const result = validateSubscribePayload({ email: "alice@example.com", consent: true, firstName: "a".repeat(61) });
+  assert.deepEqual(result, { ok: false, reason: "invalid_first_name" });
+});
+
+test("rejects a role that is not one of the three choices", () => {
+  const result = validateSubscribePayload({ email: "alice@example.com", consent: true, role: "wizard" });
+  assert.deepEqual(result, { ok: false, reason: "invalid_role" });
+});
+
+test("rejects inherited object keys posing as a role", () => {
+  const result = validateSubscribePayload({ email: "alice@example.com", consent: true, role: "toString" });
+  assert.deepEqual(result, { ok: false, reason: "invalid_role" });
+});
+
 test("accepts a well-formed payload", () => {
   const result = validateSubscribePayload({
     email: "alice@example.com",
@@ -106,6 +146,44 @@ async function testSubscribeToKit() {
     console.log("  ok - subscribeToKit calls create-subscriber then add-to-form, with the API key header on both");
     passed += 1;
   } finally {
+    global.fetch = originalFetch;
+  }
+
+  // First name goes on the subscriber, the role goes to a custom field on a follow up update.
+  const roleCalls: { url: string; init: RequestInit }[] = [];
+  global.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    roleCalls.push({ url: String(url), init: init ?? {} });
+    return new Response(JSON.stringify({ subscriber: { id: 77 } }), { status: 201 });
+  }) as typeof fetch;
+  try {
+    const result = await subscribeToKit({ email: "alice@example.com", firstName: "Alice", role: "Freelancer" });
+    assert.deepEqual(result, { ok: true });
+    assert.equal(roleCalls.length, 3);
+    assert.equal(JSON.parse(String(roleCalls[0].init.body)).first_name, "Alice");
+    assert.equal(roleCalls[1].url, "https://api.kit.com/v4/subscribers/77");
+    assert.equal(roleCalls[1].init.method, "PUT");
+    assert.deepEqual(JSON.parse(String(roleCalls[1].init.body)), { fields: { role: "Freelancer" } });
+    assert.equal(roleCalls[2].url, "https://api.kit.com/v4/forms/12345/subscribers");
+    console.log("  ok - subscribeToKit saves the first name and the role");
+    passed += 1;
+  } finally {
+    global.fetch = originalFetch;
+  }
+
+  // A missing Kit custom field must not lose the subscriber.
+  global.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    if (init?.method === "PUT") return new Response(JSON.stringify({ errors: ["no such field"] }), { status: 422 });
+    return new Response(JSON.stringify({ subscriber: { id: 5 } }), { status: 201 });
+  }) as typeof fetch;
+  const originalError = console.error;
+  console.error = () => {};
+  try {
+    const result = await subscribeToKit({ email: "alice@example.com", role: "Agency owner" });
+    assert.deepEqual(result, { ok: true });
+    console.log("  ok - subscribeToKit still subscribes when the role field is missing in Kit");
+    passed += 1;
+  } finally {
+    console.error = originalError;
     global.fetch = originalFetch;
   }
 
