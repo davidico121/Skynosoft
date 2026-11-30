@@ -41,7 +41,7 @@ or the project memory first. If there is none, ask for the fields in
 `references/brand-profile-template.md`, filling in what Klaviyo can tell you
 (`get_account_details`, `get_all_universal_content` for a saved footer, `get_lists`, `get_segments`),
 and save the answers as `brand-profile.md`. Ask only for what is still missing.
-A worked example is in `references/novaya-profile.md`.
+A worked example is in `references/example-profile.md`.
 
 The profile decides: language of alt text and footer labels, background color of the
 sections, fallback link, footer source, test inbox, usual sender and audiences, hosting
