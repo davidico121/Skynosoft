@@ -5,11 +5,11 @@
  */
 
 /**
- * PLACEHOLDER: the ID of the new Kit form for The Skyletter (Q5 Playbook preview).
- * Replace this one string with the numeric form ID once it is created in Kit.
- * Until then the Q5 preview page cannot sign anyone up, and says so in the server log.
+ * The Kit form for The Skyletter, "Join the Skyletter (Q5 Playbook Preview)". Used by the
+ * sign up page at /resources/q5-playbook-preview. Kit sends people to
+ * /resources/q5-playbook-preview.pdf after they confirm, so keep that file at that path.
  */
-export const Q5_PREVIEW_KIT_FORM_ID = "REPLACE_WITH_Q5_PREVIEW_KIT_FORM_ID";
+export const Q5_PREVIEW_KIT_FORM_ID = "10297339";
 
 export const SUBSCRIBE_LISTS = {
   "q5-preview": Q5_PREVIEW_KIT_FORM_ID,
