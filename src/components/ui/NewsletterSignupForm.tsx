@@ -18,6 +18,12 @@ export function NewsletterSignupForm({
   thankYouUrl,
   /** Also ask for a first name and what the person does. */
   collectProfile = false,
+  /** Which Kit form to sign people up to (a key from kit-forms.ts). Omit for the default list. */
+  list,
+  /** Small print shown under the button. */
+  note,
+  /** Shown after a successful signup, when there is no thank you page. */
+  successMessage = "You’re subscribed. Check your inbox.",
   buttonLabel = "Subscribe",
   buttonBusyLabel = "Subscribing…",
   // TODO: replace with the real consent copy for this list.
@@ -26,6 +32,9 @@ export function NewsletterSignupForm({
 }: {
   thankYouUrl?: string;
   collectProfile?: boolean;
+  list?: "q5-preview";
+  note?: string;
+  successMessage?: string;
   buttonLabel?: string;
   buttonBusyLabel?: string;
   consentLabel?: string;
@@ -53,6 +62,7 @@ export function NewsletterSignupForm({
           ...(collectProfile
             ? { firstName: String(data.get("firstName") || ""), role: String(data.get("role") || "") }
             : {}),
+          ...(list ? { list } : {}),
           consent,
           website: String(data.get("website") || ""),
         }),
@@ -65,7 +75,7 @@ export function NewsletterSignupForm({
           return;
         }
         setStatus("success");
-        setMessage("You’re subscribed. Check your inbox.");
+        setMessage(successMessage);
         form.reset();
       } else {
         setStatus("error");
@@ -163,6 +173,10 @@ export function NewsletterSignupForm({
         <button type="submit" disabled={status === "submitting"} className={`mt-1 px-5 py-3 ${BUTTON}`}>
           {status === "submitting" ? buttonBusyLabel : buttonLabel}
         </button>
+      )}
+
+      {collectProfile && note && (
+        <p className="font-body text-sm text-foreground-muted text-pretty">{note}</p>
       )}
     </form>
   );

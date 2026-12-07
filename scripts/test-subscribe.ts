@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { validateSubscribePayload } from "../src/lib/subscribe-validation";
+import { Q5_PREVIEW_KIT_FORM_ID, isKitFormIdConfigured } from "../src/lib/kit-forms";
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -118,6 +119,31 @@ test("ignores an empty honeypot", () => {
   assert.deepEqual(result, { ok: true, email: "alice@example.com" });
 });
 
+test("accepts the q5-preview list key", () => {
+  const result = validateSubscribePayload({ email: "alice@example.com", consent: true, list: "q5-preview" });
+  assert.deepEqual(result, { ok: true, email: "alice@example.com", list: "q5-preview" });
+});
+
+test("treats an empty list as the default form", () => {
+  const result = validateSubscribePayload({ email: "alice@example.com", consent: true, list: "" });
+  assert.deepEqual(result, { ok: true, email: "alice@example.com" });
+});
+
+test("rejects a list key that is not allowed, so a visitor cannot pick any Kit form", () => {
+  for (const list of ["12345", "default", "toString", "__proto__", 7, {}]) {
+    const result = validateSubscribePayload({ email: "alice@example.com", consent: true, list });
+    assert.deepEqual(result, { ok: false, reason: "invalid_list" });
+  }
+});
+
+test("a form ID only counts as configured when it is a number", () => {
+  assert.equal(isKitFormIdConfigured("REPLACE_WITH_Q5_PREVIEW_KIT_FORM_ID"), false);
+  assert.equal(isKitFormIdConfigured(""), false);
+  assert.equal(isKitFormIdConfigured("8842211"), true);
+  // Whatever is committed must be either the placeholder or a real numeric ID, never something in between.
+  assert.ok(Q5_PREVIEW_KIT_FORM_ID === "REPLACE_WITH_Q5_PREVIEW_KIT_FORM_ID" || isKitFormIdConfigured(Q5_PREVIEW_KIT_FORM_ID));
+});
+
 // --- subscribeToKit, with fetch mocked so no real network call is made ---
 
 async function testSubscribeToKit() {
@@ -144,6 +170,23 @@ async function testSubscribeToKit() {
       assert.equal(headers["X-Kit-Api-Key"], "test-key");
     }
     console.log("  ok - subscribeToKit calls create-subscriber then add-to-form, with the API key header on both");
+    passed += 1;
+  } finally {
+    global.fetch = originalFetch;
+  }
+
+  // A page with its own Kit form passes its form ID, and the default environment form is not used.
+  const formCalls: string[] = [];
+  global.fetch = (async (url: string | URL | Request) => {
+    formCalls.push(String(url));
+    return new Response(JSON.stringify({ subscriber: { id: 3 } }), { status: 201 });
+  }) as typeof fetch;
+  try {
+    const result = await subscribeToKit({ email: "alice@example.com", formId: "999000" });
+    assert.deepEqual(result, { ok: true });
+    assert.equal(formCalls[1], "https://api.kit.com/v4/forms/999000/subscribers");
+    assert.ok(!formCalls.some((u) => u.includes("/forms/12345/")));
+    console.log("  ok - subscribeToKit adds the subscriber to the form it is given");
     passed += 1;
   } finally {
     global.fetch = originalFetch;

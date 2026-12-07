@@ -37,7 +37,7 @@ export default function ResourcesPage() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
+        <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           <Reveal>
             <Link href="/resources/claude-email-design-playbook" className={CARD}>
               <div className="relative h-56 overflow-hidden border-b border-border-hairline bg-card">
@@ -91,6 +91,34 @@ export default function ResourcesPage() {
                 </p>
                 <span className="mt-6 inline-flex items-center gap-2 font-body text-base font-semibold text-primary-soft">
                   Open the cleaner
+                  <ArrowRight size={18} weight="bold" aria-hidden className={`transition-transform duration-300 ${EASE} group-hover:translate-x-1`} />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+
+          <Reveal delay={200}>
+            <Link href="/resources/q5-playbook-preview" className={CARD}>
+              <div className="relative flex h-56 flex-col justify-center overflow-hidden border-b border-border-hairline bg-ink px-6">
+                <span className="w-fit rounded-md bg-primary px-2.5 py-1 font-label text-xs font-semibold uppercase tracking-wide text-ink">
+                  Free preview
+                </span>
+                <p className="mt-4 font-heading text-4xl font-bold leading-none text-white">
+                  The <span className="text-primary">Q5</span>
+                  <br />
+                  Playbook
+                </p>
+                <span aria-hidden className="absolute -right-10 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full border-2 border-primary/70" />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="font-label text-xs uppercase tracking-wide text-primary-soft">Free preview · PDF</p>
+                <h2 className="mt-2 font-heading text-2xl font-semibold text-balance">Q5 Playbook preview</h2>
+                <p className="mt-3 flex-1 font-body text-base text-foreground-muted text-pretty">
+                  See where your Black Friday buyers slip away, with the 20 point leak check, the first email to
+                  send them this week and your December plan.
+                </p>
+                <span className="mt-6 inline-flex items-center gap-2 font-body text-base font-semibold text-primary-soft">
+                  Get the preview
                   <ArrowRight size={18} weight="bold" aria-hidden className={`transition-transform duration-300 ${EASE} group-hover:translate-x-1`} />
                 </span>
               </div>

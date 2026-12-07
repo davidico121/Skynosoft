@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
       { source: "/work/:slug", destination: "/case-studies/:slug", permanent: true },
       { source: "/lead-magnet", destination: "/resources/claude-email-design-playbook", permanent: true },
       { source: "/admin/email-cleaner", destination: "/resources/email-cleaner", permanent: true },
+      { source: "/resources/the-q5-playbook-free-preview.pdf", destination: "/resources/q5-playbook-preview.pdf", permanent: true },
     ];
   },
 };

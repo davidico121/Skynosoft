@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/resources",
     "/resources/claude-email-design-playbook",
     "/resources/email-cleaner",
+    "/resources/q5-playbook-preview",
   ].map(
     (path) => ({
       url: `${SITE_URL}${path}`,

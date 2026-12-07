@@ -7,6 +7,8 @@ export type SubscribeToKitInput = {
   firstName?: string;
   /** Saved to a Kit custom field so you can segment by it. */
   role?: string;
+  /** Kit form to add the subscriber to. Defaults to the KIT_FORM_ID environment variable. */
+  formId?: string;
 };
 
 /** The Kit custom field that holds the role. Create a custom field named "Role" in Kit; its key is "role". */
@@ -36,9 +38,10 @@ export async function subscribeToKit({
   referrer,
   firstName,
   role,
+  formId: formIdOverride,
 }: SubscribeToKitInput): Promise<SubscribeToKitResult> {
   const apiKey = process.env.KIT_API_KEY;
-  const formId = process.env.KIT_FORM_ID;
+  const formId = formIdOverride ?? process.env.KIT_FORM_ID;
 
   if (!apiKey || !formId) {
     return {

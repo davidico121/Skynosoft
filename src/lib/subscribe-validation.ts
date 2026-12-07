@@ -1,3 +1,5 @@
+import { SUBSCRIBE_LISTS, type SubscribeList } from "@/lib/kit-forms";
+
 const MAX_EMAIL_LENGTH = 254;
 const MAX_FIRST_NAME_LENGTH = 60;
 
@@ -19,13 +21,18 @@ export type SubscribePayload = {
   firstName?: unknown;
   /** Optional. One of the keys of SUBSCRIBER_ROLES. */
   role?: unknown;
+  /** Optional. Which Kit form to use, one of the keys of SUBSCRIBE_LISTS. Omitted means the default form. */
+  list?: unknown;
   /** Honeypot: real users never see or fill this field. */
   website?: unknown;
 };
 
 export type ValidationResult =
-  | { ok: true; email: string; firstName?: string; role?: SubscriberRole }
-  | { ok: false; reason: "invalid_email" | "missing_consent" | "honeypot" | "invalid_first_name" | "invalid_role" };
+  | { ok: true; email: string; firstName?: string; role?: SubscriberRole; list?: SubscribeList }
+  | {
+      ok: false;
+      reason: "invalid_email" | "missing_consent" | "honeypot" | "invalid_first_name" | "invalid_role" | "invalid_list";
+    };
 
 export function validateSubscribePayload(payload: SubscribePayload): ValidationResult {
   if (typeof payload.website === "string" && payload.website.trim() !== "") {
@@ -41,7 +48,10 @@ export function validateSubscribePayload(payload: SubscribePayload): ValidationR
     return { ok: false, reason: "invalid_email" };
   }
 
-  const result: { ok: true; email: string; firstName?: string; role?: SubscriberRole } = { ok: true, email };
+  const result: { ok: true; email: string; firstName?: string; role?: SubscriberRole; list?: SubscribeList } = {
+    ok: true,
+    email,
+  };
 
   if (payload.firstName !== undefined && payload.firstName !== "") {
     const firstName = typeof payload.firstName === "string" ? payload.firstName.trim().replace(/\s+/g, " ") : "";
@@ -56,6 +66,13 @@ export function validateSubscribePayload(payload: SubscribePayload): ValidationR
       return { ok: false, reason: "invalid_role" };
     }
     result.role = payload.role as SubscriberRole;
+  }
+
+  if (payload.list !== undefined && payload.list !== "") {
+    if (typeof payload.list !== "string" || !Object.hasOwn(SUBSCRIBE_LISTS, payload.list)) {
+      return { ok: false, reason: "invalid_list" };
+    }
+    result.list = payload.list as SubscribeList;
   }
 
   return result;
