@@ -141,7 +141,8 @@ test("a form ID only counts as configured when it is a number", () => {
   assert.equal(isKitFormIdConfigured(""), false);
   assert.equal(isKitFormIdConfigured("8842211"), true);
   // Whatever is committed must be either the placeholder or a real numeric ID, never something in between.
-  assert.ok(Q5_PREVIEW_KIT_FORM_ID === "REPLACE_WITH_Q5_PREVIEW_KIT_FORM_ID" || isKitFormIdConfigured(Q5_PREVIEW_KIT_FORM_ID));
+  const committed: string = Q5_PREVIEW_KIT_FORM_ID;
+  assert.ok(committed === "REPLACE_WITH_Q5_PREVIEW_KIT_FORM_ID" || isKitFormIdConfigured(committed));
 });
 
 // --- subscribeToKit, with fetch mocked so no real network call is made ---
