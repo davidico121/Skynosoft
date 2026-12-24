@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Repeat Buyer Calculator | Small Store, Steady Sales | Skynosoft</title>
+<meta name="description" content="The Repeat Buyer Calculator from Small Store, Steady Sales by David Owoeye.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1a45;--blue:#1d4ed8;--sky:#eaf0fc;--yel:#ffd60a;--pale:#fff3b0;--ink:#1c2337;--muted:#5b6472;--hair:#d9e1f0;--green:#137333;--gbg:#d3f2dc;--red:#b3261e;--rbg:#fadbdc}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.5}
+a{color:var(--blue)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{background:var(--navy);color:#fff;padding:22px 0 30px}
+.tag{display:inline-block;background:var(--yel);color:var(--navy);font:700 11px "JetBrains Mono",monospace;letter-spacing:.06em;padding:4px 10px}
+.kick{font:700 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--yel);margin:18px 0 6px;text-transform:uppercase}
+h1{font-family:Sora,sans-serif;font-weight:800;font-size:34px;line-height:1.08;margin:0;letter-spacing:-.02em}
+h1 span{background:var(--yel);color:var(--navy);padding:0 6px;display:inline-block;margin-top:4px}
+header .lede{color:#dfe6f7;margin:14px 0 0;font-size:17px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:22px;height:16px;border-radius:4px;display:inline-block}
+.sw.i{background:var(--pale);border:2px solid var(--yel)}.sw.o{background:var(--sky)}
+nav.tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--hair)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs button{flex:none;border:1.5px solid var(--hair);background:#fff;color:var(--navy);font:700 13px "JetBrains Mono",monospace;padding:9px 12px;border-radius:999px;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:var(--yel)}
+section.tool{display:none;padding:26px 0 10px}
+section.tool.on{display:block}
+.eyebrow{font:700 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+h2{font-family:Sora,sans-serif;font-size:27px;line-height:1.15;margin:6px 0 4px;color:var(--navy);letter-spacing:-.01em}
+.sub{font-style:italic;color:var(--blue);font-weight:600;margin:0 0 14px}
+h3{font:700 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:var(--yel);padding:7px 10px;margin:24px 0 8px}
+.row{display:grid;grid-template-columns:1fr 132px;gap:6px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair)}
+.row.two{grid-template-columns:1fr 104px 104px}
+.row label,.row .l{font-weight:600;font-size:16px;line-height:1.3}
+.row small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:3px}
+.row.big .l{font-weight:800;color:var(--navy)}
+.colh{font:700 11px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--blue);text-align:center}
+input,select,textarea{width:100%;font:700 17px "Hanken Grotesk",sans-serif;color:var(--blue);background:var(--pale);border:2px solid var(--yel);border-radius:8px;padding:9px 8px;text-align:center;min-height:46px}
+textarea{text-align:left;min-height:84px;font-weight:600;font-size:16px}
+input.txt{text-align:left;font-weight:600;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--blue);outline-offset:1px}
+.unit{position:relative}.unit input{padding-right:24px}.unit::after{content:"%";position:absolute;right:9px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--blue)}
+.o{background:var(--sky);color:var(--navy);font-weight:800;border-radius:8px;padding:10px 6px;text-align:center;min-height:46px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.row.big .o{font-size:20px}
+.say{background:var(--sky);border-left:5px solid var(--yel);border-radius:4px 10px 10px 4px;padding:12px 14px;margin:14px 0;font-weight:600;color:var(--navy)}
+.note{color:var(--muted);font-size:14px;margin:10px 0}
+.do{background:var(--yel);color:var(--navy);border-radius:10px;padding:14px 16px;margin:20px 0}
+.do b{display:block;font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;margin-bottom:4px}
+.weeks{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
+.weeks button{flex:none;width:46px;height:42px;border:1.5px solid var(--hair);border-radius:8px;background:#fff;font:700 14px "JetBrains Mono",monospace;color:var(--navy);cursor:pointer;position:relative}
+.weeks button.has::after{content:"";position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--blue)}
+.weeks button[aria-pressed=true]{background:var(--navy);color:var(--yel);border-color:var(--navy)}
+.cmp{display:grid;grid-template-columns:1fr 92px 92px;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair)}
+.cmp .o{min-height:40px;padding:8px 4px}
+.o.up{background:var(--gbg);color:var(--green)}.o.down{background:var(--rbg);color:var(--red)}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--hair);border-radius:10px}
+table{border-collapse:collapse;font-size:14px;min-width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--hair)}
+th{font:700 11px "JetBrains Mono",monospace;color:var(--blue);background:#fff}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:700;color:var(--navy)}
+td.up{color:var(--green);font-weight:800}td.down{color:var(--red);font-weight:800}
+ul.tight{padding-left:20px;margin:8px 0}ul.tight li{margin:5px 0}
+.btn{border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 13px "JetBrains Mono",monospace;padding:10px 14px;border-radius:8px;cursor:pointer}
+footer{background:var(--navy);color:#dfe6f7;margin-top:36px;padding:28px 0 40px;font-size:14px}
+footer h4{font:700 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--yel);margin:0 0 8px}
+footer a{color:#fff}
+footer ol{padding-left:18px}footer li{margin:6px 0}
+.who{font:700 13px "JetBrains Mono",monospace;color:#fff;margin-top:20px}
+@media(min-width:720px){body{font-size:18px}h1{font-size:46px}h2{font-size:32px}.row{grid-template-columns:1fr 160px}.row.two{grid-template-columns:1fr 140px 140px}.cmp{grid-template-columns:1fr 130px 130px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<span class="tag">@davidowoeye_</span>
+<div class="kick">Small Store, Steady Sales</div>
+<h1>Repeat Buyer <span>Calculator</span></h1>
+<p class="lede">Type in a few numbers from your reports. See what a buyer who comes back is worth, what one small fix adds up to, and when your comeback emails should really go out.</p>
+<div class="legend"><span><i class="sw i"></i>Yellow: you type here</span><span><i class="sw o"></i>Blue: works itself out</span></div>
+</div></header>
+
+<nav class="tabs" aria-label="Calculator tools"><div class="wrap" role="tablist">
+<button role="tab" data-t="rb" aria-selected="true">1 Repeat buyers</button>
+<button role="tab" data-t="of" aria-selected="false">2 One fix</button>
+<button role="tab" data-t="mc" aria-selected="false">3 Margin check</button>
+<button role="tab" data-t="ct" aria-selected="false">4 Comeback timing</button>
+<button role="tab" data-t="wn" aria-selected="false">5 Weekly numbers</button>
+</div></nav>
+
+<main class="wrap">
+<p class="note">Every tool starts with <b>made-up example numbers</b> so you can see how it works. They're illustrative, not anyone's real results. Type over them with yours. Money works in any currency: numbers only. Percentages: type 27 for 27%. Your numbers stay in this browser on this device.</p>
+
+<!-- 1 REPEAT BUYERS -->
+<section class="tool on" id="rb">
+<div class="eyebrow">Tool 1 · Module 4</div>
+<h2>What a buyer who comes back is worth</h2>
+<p class="sub">The jump from first to second order is where most stores lose people.</p>
+<h3>Your numbers</h3>
+<div class="row"><label for="rb_n">New customers a month<small>First-time buyers, last 30 days. Shopify: Analytics &gt; Reports, New vs returning customers.</small></label><input id="rb_n" inputmode="decimal"></div>
+<div class="row"><label for="rb_aov">Average order value<small>Revenue ÷ orders.</small></label><input id="rb_aov" inputmode="decimal"></div>
+<div class="row"><label for="rb_keep">What you keep per order<small>After product, packaging, fees and delivery. Not sure? Use tool 3.</small></label><input id="rb_keep" inputmode="decimal"></div>
+<div class="row"><label for="rb_p1">Chance a first-time buyer orders a 2nd time<small>27% is the Smile.io average.</small></label><div class="unit"><input id="rb_p1" inputmode="decimal"></div></div>
+<div class="row"><label for="rb_p2">Chance a 2-time buyer orders a 3rd time<small>49% is the Smile.io average.</small></label><div class="unit"><input id="rb_p2" inputmode="decimal"></div></div>
+<div class="row"><label for="rb_p3">Chance a 3-time buyer orders a 4th time<small>62% is the Smile.io average.</small></label><div class="unit"><input id="rb_p3" inputmode="decimal"></div></div>
+<div class="row big"><label class="l" for="rb_goal">Your goal: chance a first-time buyer orders a 2nd time<small>Pick one for when your Second Sale emails (7 to 11) are running.</small></label><div class="unit"><input id="rb_goal" inputmode="decimal"></div></div>
+<h3>What 100 new buyers turn into</h3>
+<div class="row two"><span></span><span class="colh">TODAY</span><span class="colh">AT YOUR GOAL</span></div>
+<div class="row two"><span class="l">Come back for a 2nd order</span><span class="o" data-o="rb.o2a"></span><span class="o" data-o="rb.o2b"></span></div>
+<div class="row two"><span class="l">Come back for a 3rd order</span><span class="o" data-o="rb.o3a"></span><span class="o" data-o="rb.o3b"></span></div>
+<div class="row two"><span class="l">Come back for a 4th order</span><span class="o" data-o="rb.o4a"></span><span class="o" data-o="rb.o4b"></span></div>
+<div class="row two"><span class="l">Total orders from those 100 people</span><span class="o" data-o="rb.tota"></span><span class="o" data-o="rb.totb"></span></div>
+<div class="row two"><span class="l">Orders per customer</span><span class="o" data-o="rb.opca"></span><span class="o" data-o="rb.opcb"></span></div>
+<div class="row two"><span class="l">Money in per customer</span><span class="o" data-o="rb.mpca"></span><span class="o" data-o="rb.mpcb"></span></div>
+<div class="row two big"><span class="l">What you keep per customer</span><span class="o" data-o="rb.kpca"></span><span class="o" data-o="rb.kpcb"></span></div>
+<div class="row two"><span class="l">Share of orders from repeat buyers</span><span class="o" data-o="rb.sha"></span><span class="o" data-o="rb.shb"></span></div>
+<p class="note">It stops at a 4th order, so the real numbers are probably a little higher.</p>
+<h3>What your goal is worth</h3>
+<div class="row"><span class="l">Extra orders from each month's new buyers</span><span class="o" data-o="rb.xo"></span></div>
+<div class="row"><span class="l">Extra money in from each month's new buyers</span><span class="o" data-o="rb.xm"></span></div>
+<div class="row big"><span class="l">Extra you keep from each month's new buyers</span><span class="o" data-o="rb.xk"></span></div>
+<div class="row big"><span class="l">Extra you keep from a full year of new buyers</span><span class="o" data-o="rb.xy"></span></div>
+<p class="note">These orders come in over the months after each first order, not all on day one.</p>
+<h3>Rough check: your own chances (optional)</h3>
+<p class="note">Shopify: Customers, filter by number of orders. Use at least the last 6 months.</p>
+<div class="row"><label for="rb_c1">Customers who've ordered at least once</label><input id="rb_c1" inputmode="decimal"></div>
+<div class="row"><label for="rb_c2">Of those, customers with 2 or more orders</label><input id="rb_c2" inputmode="decimal"></div>
+<div class="row"><label for="rb_c3">Of those, customers with 3 or more orders</label><input id="rb_c3" inputmode="decimal"></div>
+<div class="row big"><span class="l">Your rough chance of a 2nd order<small>Type it into the 2nd order box above if you want to use it.</small></span><span class="o" data-o="rb.r2"></span></div>
+<div class="row big"><span class="l">Your rough chance of a 3rd order<small>Type it into the 3rd order box above if you want to use it.</small></span><span class="o" data-o="rb.r3"></span></div>
+<p class="note">It reads a bit low, because people who bought last week haven't had time to come back yet.</p>
+<div class="do"><b>WHAT TO DO WITH IT</b>If your 2nd order chance is under the 27% average, the Comeback Path (Module 4, Emails 7 to 11) is your next job.</div>
+</section>
+
+<!-- 2 ONE FIX -->
+<section class="tool" id="of">
+<div class="eyebrow">Tool 2 · Module 7</div>
+<h2>What one fix is worth</h2>
+<p class="sub">Small, boring improvements stack. The guide's example is filled in.</p>
+<h3>Your numbers</h3>
+<div class="row"><label for="of_s">Sessions a week<small>Shopify: Analytics, sessions, last 7 days.</small></label><input id="of_s" inputmode="decimal"></div>
+<div class="row"><label for="of_cv">Conversion rate now<small>Orders ÷ sessions.</small></label><div class="unit"><input id="of_cv" inputmode="decimal"></div></div>
+<div class="row"><label for="of_aov">Average order value now</label><input id="of_aov" inputmode="decimal"></div>
+<div class="row big"><label class="l" for="of_cv2">Conversion rate after your fix<small>A small, believable lift.</small></label><div class="unit"><input id="of_cv2" inputmode="decimal"></div></div>
+<div class="row big"><label class="l" for="of_aov2">Average order value after your fix<small>A named bundle or a free delivery threshold (Module 5).</small></label><input id="of_aov2" inputmode="decimal"></div>
+<h3>The maths</h3>
+<div class="row two"><span></span><span class="colh">A WEEK</span><span class="colh">EXTRA A YEAR</span></div>
+<div class="row two"><span class="l">Orders a week now</span><span class="o" data-o="of.ord"></span><span></span></div>
+<div class="row two"><span class="l">Revenue a week now</span><span class="o" data-o="of.now"></span><span></span></div>
+<div class="row two"><span class="l">With the conversion fix only</span><span class="o" data-o="of.c"></span><span class="o" data-o="of.cy"></span></div>
+<div class="row two"><span class="l">With the order value fix only</span><span class="o" data-o="of.a"></span><span class="o" data-o="of.ay"></span></div>
+<div class="row two big"><span class="l">With both fixes</span><span class="o" data-o="of.b"></span><span class="o" data-o="of.by"></span></div>
+<p class="note">Same traffic, no extra ads. Both together add up to more than the two on their own, because the bigger orders also come from the extra orders. This is money coming in, not profit.</p>
+<div class="do"><b>WHAT TO DO WITH IT</b>Pick the fix with the bigger number that you can actually do this week. One change, then give it 7 to 14 days.</div>
+</section>
+
+<!-- 3 MARGIN CHECK -->
+<section class="tool" id="mc">
+<div class="eyebrow">Tool 3 · Module 5</div>
+<h2>What you really keep per order</h2>
+<p class="sub">Never launch an offer before you've done this.</p>
+<h3>One order</h3>
+<div class="row two"><span></span><span class="colh">FULL PRICE</span><span class="colh">YOUR OFFER</span></div>
+<div class="row two"><label>Customer pays<small>Example: 20% off.</small></label><input id="mc_pay_f" inputmode="decimal" aria-label="Customer pays, full price"><input id="mc_pay_o" inputmode="decimal" aria-label="Customer pays, offer"></div>
+<div class="row two"><label>Product cost<small>For a bundle, add up everything in it.</small></label><input id="mc_cost_f" inputmode="decimal" aria-label="Product cost, full price"><input id="mc_cost_o" inputmode="decimal" aria-label="Product cost, offer"></div>
+<div class="row two"><label>Packaging</label><input id="mc_pack_f" inputmode="decimal" aria-label="Packaging, full price"><input id="mc_pack_o" inputmode="decimal" aria-label="Packaging, offer"></div>
+<div class="row two"><label>Payment fee<small>Example: about 3%. Check yours.</small></label><div class="unit"><input id="mc_fee_f" inputmode="decimal" aria-label="Payment fee percent, full price"></div><div class="unit"><input id="mc_fee_o" inputmode="decimal" aria-label="Payment fee percent, offer"></div></div>
+<div class="row two"><span class="l">Payment fees</span><span class="o" data-o="mc.fees_f"></span><span class="o" data-o="mc.fees_o"></span></div>
+<div class="row two"><label>Delivery you pay<small>0 if the customer pays.</small></label><input id="mc_del_f" inputmode="decimal" aria-label="Delivery you pay, full price"><input id="mc_del_o" inputmode="decimal" aria-label="Delivery you pay, offer"></div>
+<div class="row two"><label>The bonus you add<small>Gift, sample, pouch. 0 if none.</small></label><input id="mc_bon_f" inputmode="decimal" aria-label="Bonus, full price"><input id="mc_bon_o" inputmode="decimal" aria-label="Bonus, offer"></div>
+<div class="row two big"><span class="l">What you keep</span><span class="o" data-o="mc.keep_f"></span><span class="o" data-o="mc.keep_o"></span></div>
+<div class="row two"><span class="l">Share of the price you keep</span><span class="o" data-o="mc.sh_f"></span><span class="o" data-o="mc.sh_o"></span></div>
+<h3>Is the offer worth it?</h3>
+<div class="row"><span class="l">The offer keeps this much less per order</span><span class="o" data-o="mc.less"></span></div>
+<div class="row big"><span class="l">Offer orders you need to keep the same as 1 full-price order</span><span class="o" data-o="mc.need"></span></div>
+<div class="say" data-o="mc.msg"></div>
+<div class="do"><b>WHAT TO DO WITH IT</b>Copy the full-price keep into tool 1, "What you keep per order".</div>
+</section>
+
+<!-- 4 COMEBACK TIMING -->
+<section class="tool" id="ct">
+<div class="eyebrow">Tool 4 · Module 4</div>
+<h2>When your comeback emails really go out</h2>
+<p class="sub">Emails 7 to 11, and the win-back email (12).</p>
+<h3>Your numbers</h3>
+<div class="row"><label for="ct_d">Average days for an order to arrive</label><input id="ct_d" inputmode="decimal"></div>
+<div class="row"><label for="ct_r">Does your product get used up?<small>Yes for skincare, supplements, candles, coffee. No for fashion, jewellery, decor.</small></label><select id="ct_r"><option>Yes</option><option>No</option></select></div>
+<div class="row"><label for="ct_l">If yes: days one unit lasts<small>With normal use.</small></label><input id="ct_l" inputmode="decimal"></div>
+<div class="row"><label for="ct_e">If yes: days before it runs out to send the refill email<small>A few days. 4 is my starting point.</small></label><input id="ct_e" inputmode="decimal"></div>
+<h3>Second Sale emails: send on day</h3>
+<div class="row two"><span></span><span class="colh">GUIDE SAYS</span><span class="colh">YOU SEND</span></div>
+<div class="row two"><span class="l">Email 7 · A real thank you<small>A few minutes after the order.</small></span><span class="o">0</span><span class="o" data-o="ct.e7"></span></div>
+<div class="row two"><span class="l">Email 8 · How to get the most from it<small>Around when it arrives. Slow delivery? 1 day after it arrives.</small></span><span class="o">3</span><span class="o" data-o="ct.e8"></span></div>
+<div class="row two"><span class="l">Email 9 · Check in + review<small>At least 4 days after Email 8.</small></span><span class="o">7</span><span class="o" data-o="ct.e9"></span></div>
+<div class="row two"><span class="l">Email 10 · The perfect pair<small>A week after the review ask.</small></span><span class="o">14</span><span class="o" data-o="ct.e10"></span></div>
+<div class="row two"><span class="l">Email 11 · Refill or new in<small>Used up: a few days before it runs out. Not used up: day 26, or 12 days after Email 10.</small></span><span class="o">26</span><span class="o" data-o="ct.e11"></span></div>
+<div class="say" data-o="ct.chk"></div>
+<h3>Win-back email (12): send on day</h3>
+<label class="note" for="ct_days" style="display:block">Look at your last 10 to 20 repeat buyers. For each, count the days between their 1st and 2nd order. Type them here, separated by commas.</label>
+<textarea id="ct_days" inputmode="decimal"></textarea>
+<div class="row"><span class="l">Buyers you typed in</span><span class="o" data-o="ct.n"></span></div>
+<div class="row big"><span class="l">By this day, about 8 in 10 had come back</span><span class="o" data-o="ct.p80"></span></div>
+<div class="row big"><span class="l">Send the win-back email this many days after their last order</span><span class="o" data-o="ct.wb"></span></div>
+<p class="note">Klaviyo's blog suggests timing win-back around when 75% to 85% of customers would buy again. 8 in 10 sits in the middle, and the email goes about 10 days after that. Fewer than 5 buyers typed in? It shows 90, the email pack's starting point.</p>
+</section>
+
+<!-- 5 WEEKLY NUMBERS -->
+<section class="tool" id="wn">
+<div class="eyebrow">Tool 5 · Module 7</div>
+<h2>Your 7 numbers, every week</h2>
+<p class="sub">Same report, same date range, every review day.</p>
+<p class="note">Weeks 1 and 2 hold made-up examples. Pick a week, type it in from your reports.</p>
+<div class="weeks" id="wkbar" role="group" aria-label="Pick a week"></div>
+<h3 id="wkh">Week 1: type in from your reports</h3>
+<div class="row"><label for="wn_date">Week starting</label><input id="wn_date" class="txt"></div>
+<div class="row"><label for="wn_s">Sessions<small>Shopify: Analytics &gt; Reports, Conversion rate over time, last 7 days.</small></label><input id="wn_s" inputmode="decimal"></div>
+<div class="row"><label for="wn_atc">Sessions with cart additions</label><input id="wn_atc" inputmode="decimal"></div>
+<div class="row"><label for="wn_chk">Sessions that reached checkout</label><input id="wn_chk" inputmode="decimal"></div>
+<div class="row"><label for="wn_o">Orders</label><input id="wn_o" inputmode="decimal"></div>
+<div class="row"><label for="wn_rev">Revenue</label><input id="wn_rev" inputmode="decimal"></div>
+<div class="row"><label for="wn_ret">Returning customer rate<small>From your Customers reports.</small></label><div class="unit"><input id="wn_ret" inputmode="decimal"></div></div>
+<div class="row"><label for="wn_em">Revenue from email<small>From your email tool's reports.</small></label><input id="wn_em" inputmode="decimal"></div>
+<h3>Your 7 numbers</h3>
+<div class="cmp"><span></span><span class="colh" id="wkthis">THIS WEEK</span><span class="colh">LAST WEEK</span></div>
+<div id="wncmp"></div>
+<p class="note">Green means better than last week. Red means worse.</p>
+<h3>Your notes</h3>
+<div class="row"><label for="wn_weak">Weakest number</label><input id="wn_weak" class="txt"></div>
+<div class="row"><label for="wn_chg">What I changed</label><input id="wn_chg" class="txt"></div>
+<div class="row"><label for="wn_mv">Did it move? Keep, tweak or undo</label><input id="wn_mv" class="txt"></div>
+<h3>All 12 weeks</h3>
+<div class="tbl" id="wntbl"></div>
+<ul class="tight note">
+<li>Conversion rate: average rates tend to sit around 2% to 3%, and it varies a lot by category (Shopify).</li>
+<li>About 7 in 10 carts are abandoned on average, so about 3 in 10 become orders (Baymard Institute, 50 studies).</li>
+<li>Email share: 20% to 30% of total revenue is what email should drive, in Chase Dimond's rule of thumb (as reported by Steve Chou).</li>
+<li>Under about 10 orders a week? Compare 2 or 4 week blocks. One change at a time, then give it 7 to 14 days.</li>
+</ul>
+</section>
+
+<p style="margin:26px 0 0"><button class="btn" id="reset" type="button">Reset to the example numbers</button></p>
+</main>
+
+<footer><div class="wrap">
+<h4>WHERE THE REAL NUMBERS COME FROM</h4>
+<ol>
+<li>27%, 49% and 62% chance of another purchase after a 1st, 2nd and 3rd order: <a href="https://blog.smile.io/repeat-customers-profitable/" rel="noopener" target="_blank">Smile.io</a></li>
+<li>Average conversion around 2% to 3%: <a href="https://www.shopify.com/blog/ecommerce-conversion-rate" rel="noopener" target="_blank">Shopify</a></li>
+<li>About 70% of carts abandoned: <a href="https://baymard.com/lists/cart-abandonment-rate" rel="noopener" target="_blank">Baymard Institute</a></li>
+<li>Email 20% to 30% of revenue (Chase Dimond, as reported): <a href="https://mywifequitherjob.com/episode363/" rel="noopener" target="_blank">My Wife Quit Her Job, ep. 363</a></li>
+<li>Win-back timing at 75% to 85%: <a href="https://www.klaviyo.com/blog/when-to-send-your-win-back-emails" rel="noopener" target="_blank">Klaviyo blog</a></li>
+</ol>
+<p>Everything else is an example or your own number. Checked December 2026.</p>
+<div class="who">David Owoeye | Skynosoft</div>
+<div>@davidowoeye_ on Threads, X and Instagram. David Owoeye on LinkedIn.</div>
+</div></footer>
+
+<script>
+(function(){
+var KEY="ssss-repeat-buyer-calc-v1";
+var EX={rb_n:"30",rb_aov:"40",rb_keep:"16.80",rb_p1:"27",rb_p2:"49",rb_p3:"62",rb_goal:"35",rb_c1:"400",rb_c2:"60",rb_c3:"24",
+of_s:"1000",of_cv:"1",of_aov:"40",of_cv2:"1.2",of_aov2:"46",
+mc_pay_f:"40",mc_pay_o:"32",mc_cost_f:"14",mc_cost_o:"14",mc_pack_f:"2",mc_pack_o:"2",mc_fee_f:"3",mc_fee_o:"3",mc_del_f:"6",mc_del_o:"6",mc_bon_f:"0",mc_bon_o:"0",
+ct_d:"4",ct_r:"Yes",ct_l:"30",ct_e:"4",ct_days:"21, 34, 28, 45, 19, 60, 38, 52, 30, 41",
+weeks:[{date:"1 Dec",s:"800",atc:"32",chk:"23",o:"8",rev:"256",ret:"8",em:"40",weak:"Add to cart",chg:"New best seller photos",mv:""},
+{date:"8 Dec",s:"810",atc:"35",chk:"24",o:"9",rev:"300",ret:"9",em:"51",weak:"",chg:"",mv:""}]};
+var WF=["date","s","atc","chk","o","rev","ret","em","weak","chg","mv"];
+function blankWeek(){var w={};WF.forEach(function(k){w[k]="";});return w;}
+function fresh(){var s=JSON.parse(JSON.stringify(EX));while(s.weeks.length<12)s.weeks.push(blankWeek());return s;}
+var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.weeks)S=fresh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function num(v){if(v===undefined||v===null)return null;v=String(v).replace(/,/g,"").replace(/%/g,"").trim();if(v==="")return null;var n=Number(v);return isFinite(n)?n:null;}
+function z(v){var n=num(v);return n===null?0:n;}
+
+/* ---- the sums: same as the spreadsheet ---- */
+var calc={
+rb:function(i){var n=z(i.n),aov=z(i.aov),k=z(i.keep),p1=z(i.p1)/100,p2=z(i.p2)/100,p3=z(i.p3)/100,g=z(i.goal)/100;
+ function lad(a){var o=[100,100*a,100*a*p2,100*a*p2*p3];var t=o[0]+o[1]+o[2]+o[3];return {o:o,t:t,opc:t/100,m:t/100*aov,k:t/100*k,sh:(t-100)/t};}
+ var A=lad(p1),B=lad(g),xo=(B.opc-A.opc)*n,c1=num(i.c1),c2=num(i.c2),c3=num(i.c3);
+ return {A:A,B:B,xo:xo,xm:xo*aov,xk:xo*k,xy:xo*k*12,
+  r2:(c1===null||c1===0||c2===null)?null:c2/c1, r3:(c2===null||c2===0||c3===null)?null:c3/c2};},
+of:function(i){var s=z(i.s),cv=z(i.cv)/100,a=z(i.aov),cv2=z(i.cv2)/100,a2=z(i.aov2),now=s*cv*a,c=s*cv2*a,av=s*cv*a2,b=s*cv2*a2;
+ return {ord:s*cv,now:now,c:c,cy:(c-now)*52,a:av,ay:(av-now)*52,b:b,by:(b-now)*52};},
+mc:function(i){function side(x){var pay=z(i["pay_"+x]),fees=pay*z(i["fee_"+x])/100,k=pay-z(i["cost_"+x])-z(i["pack_"+x])-fees-z(i["del_"+x])-z(i["bon_"+x]);return {fees:fees,keep:k,sh:pay===0?null:k/pay};}
+ var F=side("f"),O=side("o"),msg;
+ if(O.keep<=0)msg="The offer loses money on every order. Change the mix or the price.";
+ else if(O.keep>=F.keep)msg="The offer keeps as much as full price, or more. Good.";
+ else msg="You need about "+(F.keep/O.keep).toFixed(1)+" offer orders for every full-price order you would have had. Sure it will sell that much more? If not, change the mix or the price.";
+ return {F:F,O:O,less:F.keep-O.keep,need:O.keep<=0?null:F.keep/O.keep,msg:msg};},
+pct:function(a,p){var s=a.slice().sort(function(x,y){return x-y}),r=(s.length-1)*p,lo=Math.floor(r),hi=Math.ceil(r);return s[lo]+(s[hi]-s[lo])*(r-lo);},
+ct:function(i){var d=z(i.d),yes=i.r==="Yes",e8=d<=3?3:d+1,e9=Math.max(7,e8+4),e10=Math.max(14,e9+7),e11=yes?Math.max(1,z(i.l)-z(i.e)):Math.max(26,e10+12);
+ var days=String(i.days||"").split(/[\s,;]+/).map(num).filter(function(x){return x!==null;});
+ var p80=days.length<5?null:Math.round(calc.pct(days,0.8));
+ return {e7:0,e8:e8,e9:e9,e10:e10,e11:e11,
+  chk:(yes&&e11<=e10)?"It runs out before the perfect pair email. Send the refill email first, then the perfect pair a few days after it.":"All good. Each email goes after the one before it.",
+  n:days.length,p80:p80,wb:p80===null?90:p80+10};},
+wk:function(w){var s=num(w.s),atc=num(w.atc),chk=num(w.chk),o=num(w.o),rev=num(w.rev),ret=num(w.ret),em=num(w.em);
+ function q(a,b){return (a===null||b===null||b===0)?null:a/b;}
+ return [s,q(o,s),q(rev,o),q(atc,s),q(o,chk),ret===null?null:ret/100,q(em,rev)];}
+};
+window.SSSSCalc=calc;
+
+function f(v,d){if(v===null||v===undefined||!isFinite(v))return "";return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function p(v,d){return v===null||v===undefined||!isFinite(v)?"":f(v*100,d===undefined?1:d)+"%";}
+function put(k,t){var el=document.querySelector('[data-o="'+k+'"]');if(el)el.textContent=t;}
+function grab(pre){var o={};document.querySelectorAll("[id^='"+pre+"_']").forEach(function(el){o[el.id.slice(pre.length+1)]=el.value;});return o;}
+
+var cur=0;
+var NAMES=["1. Sessions","2. Conversion rate","3. Average order value","4. Add to cart rate","5. Checkout completion","6. Returning customer rate","7. Email share of revenue"];
+function fmtW(j,v){return j===0?f(v,0):j===2?f(v,2):p(v,j===1?2:1);}
+function render(){
+ var r=calc.rb(grab("rb"));
+ ["a","b"].forEach(function(c){var L=c==="a"?r.A:r.B;put("rb.o2"+c,f(L.o[1],1));put("rb.o3"+c,f(L.o[2],1));put("rb.o4"+c,f(L.o[3],1));put("rb.tot"+c,f(L.t,1));put("rb.opc"+c,f(L.opc,2));put("rb.mpc"+c,f(L.m,2));put("rb.kpc"+c,f(L.k,2));put("rb.sh"+c,p(L.sh));});
+ put("rb.xo",f(r.xo,1));put("rb.xm",f(r.xm,2));put("rb.xk",f(r.xk,2));put("rb.xy",f(r.xy,0));put("rb.r2",p(r.r2));put("rb.r3",p(r.r3));
+ var o=calc.of(grab("of"));
+ put("of.ord",f(o.ord,1));put("of.now",f(o.now,2));put("of.c",f(o.c,2));put("of.cy",f(o.cy,0));put("of.a",f(o.a,2));put("of.ay",f(o.ay,0));put("of.b",f(o.b,2));put("of.by",f(o.by,0));
+ var m=calc.mc(grab("mc"));
+ put("mc.fees_f",f(m.F.fees,2));put("mc.fees_o",f(m.O.fees,2));put("mc.keep_f",f(m.F.keep,2));put("mc.keep_o",f(m.O.keep,2));put("mc.sh_f",p(m.F.sh));put("mc.sh_o",p(m.O.sh));
+ put("mc.less",f(m.less,2));put("mc.need",f(m.need,2));put("mc.msg",m.msg);
+ var t=calc.ct(grab("ct"));
+ ["e7","e8","e9","e10","e11","chk","n"].forEach(function(k){put("ct."+k,String(t[k]));});put("ct.p80",t.p80===null?"":String(t.p80));put("ct.wb",String(t.wb));
+ // weekly
+ var W=S.weeks,now=calc.wk(W[cur]),prev=cur>0?calc.wk(W[cur-1]):null,h="";
+ for(var j=0;j<7;j++){var a=now[j],b=prev?prev[j]:null,cls="";if(a!==null&&b!==null){cls=a>b?" up":a<b?" down":"";}
+  h+='<div class="cmp"><span class="l" style="font-weight:700;color:var(--navy)">'+NAMES[j]+'</span><span class="o'+cls+'">'+fmtW(j,a)+'</span><span class="o">'+fmtW(j,b)+'</span></div>';}
+ document.getElementById("wncmp").innerHTML=h;
+ document.getElementById("wkthis").textContent="WEEK "+(cur+1);
+ var tb="<table><tr><th></th>";for(var w=0;w<12;w++)tb+="<th>WK "+(w+1)+"</th>";tb+="</tr>";
+ var all=W.map(calc.wk);
+ for(j=0;j<7;j++){tb+="<tr><td>"+NAMES[j]+"</td>";for(w=0;w<12;w++){var v=all[w][j],pv=w>0?all[w-1][j]:null,c="";if(v!==null&&pv!==null)c=v>pv?"up":v<pv?"down":"";tb+='<td class="'+c+'">'+fmtW(j,v)+"</td>";}tb+="</tr>";}
+ document.getElementById("wntbl").innerHTML=tb+"</table>";
+ document.querySelectorAll("#wkbar button").forEach(function(btn,ix){btn.setAttribute("aria-pressed",ix===cur?"true":"false");btn.className=num(W[ix].s)!==null?"has":"";});
+}
+function load(){
+ Object.keys(EX).forEach(function(k){if(k==="weeks")return;var el=document.getElementById(k);if(el)el.value=S[k]!==undefined?S[k]:"";});
+ loadWeek();
+}
+function loadWeek(){var w=S.weeks[cur];WF.forEach(function(k){document.getElementById("wn_"+k).value=w[k]||"";});
+ document.getElementById("wkh").textContent="Week "+(cur+1)+": type in from your reports";}
+var bar=document.getElementById("wkbar");
+for(var w=0;w<12;w++){var b=document.createElement("button");b.type="button";b.textContent=w+1;b.setAttribute("aria-label","Week "+(w+1));(function(ix){b.onclick=function(){cur=ix;loadWeek();render();};})(w);bar.appendChild(b);}
+document.querySelectorAll("main input, main select, main textarea").forEach(function(el){
+ el.addEventListener("input",function(){
+  if(el.id.indexOf("wn_")===0)S.weeks[cur][el.id.slice(3)]=el.value;else S[el.id]=el.value;
+  save();render();});});
+document.querySelectorAll("nav.tabs button").forEach(function(btn){btn.onclick=function(){
+ document.querySelectorAll("nav.tabs button").forEach(function(x){x.setAttribute("aria-selected",x===btn?"true":"false");});
+ document.querySelectorAll("section.tool").forEach(function(s){s.classList.toggle("on",s.id===btn.dataset.t);});
+ btn.scrollIntoView({block:"nearest",inline:"center"});};});
+var rs=document.getElementById("reset"),armed=false;
+rs.onclick=function(){if(!armed){armed=true;rs.textContent="Tap again to wipe your numbers";setTimeout(function(){armed=false;rs.textContent="Reset to the example numbers";},4000);return;}
+ S=fresh();save();cur=0;load();render();armed=false;rs.textContent="Reset to the example numbers";};
+load();render();
+})();
+</script>
+</body>
+</html>
