@@ -5,13 +5,11 @@ import Link from "next/link";
 import {
   Browsers,
   ChartLineUp,
-  CheckCircle,
   EnvelopeSimple,
 } from "@phosphor-icons/react/dist/ssr";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { CaseStudyCard } from "@/components/ui/CaseStudyCard";
 import { CreativeColumns } from "@/components/ui/CreativeColumns";
-import { ProofMarquee } from "@/components/ui/ProofMarquee";
 import { Paragraphs } from "@/components/ui/Paragraphs";
 import { QuoteBadge } from "@/components/ui/QuoteBadge";
 import { Reveal, TaglineReveal } from "@/components/ui/Reveal";
@@ -115,12 +113,12 @@ export default async function Home() {
                 </Link>
                 <p className="max-w-[420px] font-body text-base text-foreground-muted text-pretty">
                   <Link
-                    href="/case-studies/streaky-academy"
+                    href="/case-studies/medgear"
                     className={`font-semibold text-foreground underline underline-offset-4 hover:text-primary-soft ${FOCUS}`}
                   >
-                    Streaky Academy
+                    Medgear
                   </Link>{" "}
-                  earned $75K from email flows we built.
+                  grew monthly revenue from $32K to $60K.
                 </p>
               </div>
             </Reveal>
@@ -137,21 +135,6 @@ export default async function Home() {
                     className="block h-auto w-full"
                   />
                 </BrowserFrame>
-                <figure className="absolute -bottom-10 -left-4 w-[70%] sm:-left-6 lg:-left-10">
-                  <BrowserFrame url="klaviyo.com">
-                    <Image
-                      src="/home/hero-results.jpg"
-                      alt="A Klaviyo business performance summary for BWLL showing $187,156.95 total revenue and $75,377.60 attributed to email"
-                      width={1000}
-                      height={437}
-                      className="block h-auto w-full"
-                    />
-                  </BrowserFrame>
-                  <figcaption className="mt-2 inline-flex items-center gap-2 rounded-full bg-growth-green px-3 py-1 font-label text-xs uppercase tracking-wide text-white">
-                    <CheckCircle size={16} weight="bold" aria-hidden />
-                    BWLL: $75K from email
-                  </figcaption>
-                </figure>
               </div>
             </Reveal>
           </div>
@@ -159,8 +142,6 @@ export default async function Home() {
       </section>
 
       <LogoStrip />
-
-      <ProofMarquee />
 
       <Section id="problem" tint>
         <Reveal>

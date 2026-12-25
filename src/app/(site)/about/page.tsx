@@ -27,7 +27,7 @@ const values = [
     title: "Revenue, not vanity metrics",
     description:
       "Traffic and impressions don't pay bills. Every decision is measured against checkout revenue and email attributed revenue.",
-    proof: "chart",
+    proof: "maxsleek",
   },
   {
     icon: LinkSimple,
@@ -146,6 +146,7 @@ export default function AboutPage() {
           {values.map((v) => {
             const thyvita = caseStudies.find((c) => c.slug === "thyvita");
             const medgear = caseStudies.find((c) => c.slug === "medgear");
+            const maxsleek = caseStudies.find((c) => c.slug === "maxsleek");
             return (
               <Reveal key={v.title}>
                 <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
@@ -161,28 +162,7 @@ export default function AboutPage() {
                     </p>
                   </div>
                   <div>
-                    {v.proof === "chart" && (
-                      <figure>
-                        <div className="overflow-hidden rounded-xl border border-border-hairline-strong bg-white shadow-lg">
-                          <Image
-                            src="/case-studies/bwll/revenue-summary.jpg"
-                            alt="Klaviyo business performance summary for BWLL: $187,156.95 total revenue up 202%, and $75,377.60 attributed revenue, 40.28% of total, up 783%, split across campaigns and flows"
-                            width={1640}
-                            height={924}
-                            className="block h-auto w-full"
-                          />
-                        </div>
-                        <figcaption className="mt-3 font-body text-base text-foreground-muted">
-                          BWLL: Klaviyo performance summary.{" "}
-                          <Link
-                            href="/case-studies/bwll"
-                            className={`rounded font-semibold text-primary-soft underline underline-offset-4 ${FOCUS}`}
-                          >
-                            Read the case study
-                          </Link>
-                        </figcaption>
-                      </figure>
-                    )}
+                    {v.proof === "maxsleek" && maxsleek && <CaseStudyCard caseStudy={maxsleek} />}
                     {v.proof === "thyvita" && thyvita && <CaseStudyCard caseStudy={thyvita} />}
                     {v.proof === "medgear" && medgear && (
                       <Link

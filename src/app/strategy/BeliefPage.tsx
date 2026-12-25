@@ -388,7 +388,7 @@ export function BeliefPage({ pitch }: { pitch: BeliefPitch }) {
             </div>
             <div className="mt-4 max-w-[680px]">
               <Paragraphs
-                text="Two of our clients, in plain arithmetic. **Streaky Academy made $75K from email out of $242K in total revenue, about 31%.** CannonBalm made $32.8K from email out of $96.7K, about 34%. For both, email was roughly a third of all sales."
+                text="Two of our clients, in plain numbers. **Canbat took email from 9% to almost 40% of its revenue.** Medgear grew its monthly revenue from $32K to $60K."
                 className="font-body text-lg text-foreground-muted text-pretty"
               />
             </div>

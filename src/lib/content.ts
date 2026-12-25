@@ -204,11 +204,10 @@ const allCaseStudies: CaseStudy[] = [
     services: ["Email Marketing", "Lifecycle Flow Rebuild"],
     headline: "Three lifecycle flows live where there were none",
     summary:
-      "Took over a Klaviyo account with no welcome or abandoned-cart automation and a weekly sale-campaign program that wasn't converting, and rebuilt the core lifecycle flows from scratch. Two weeks in, this is the honest early read, not a results showcase yet.",
+      "Took over a Klaviyo account with no welcome or abandoned-cart automation and a weekly sale-campaign program that wasn't converting, and rebuilt the core lifecycle flows from scratch.",
     metrics: [
       { value: "17,000+", label: "Reviews cited in the brand's own campaigns" },
       { value: "0 → 3", label: "Live lifecycle flows built" },
-      { value: "2 weeks", label: "Since the new flows went live" },
     ],
     logoInitial: "M",
     logo: { src: "/case-studies/maxsleek/logo.png", width: 544, height: 70 },
@@ -247,8 +246,6 @@ const allCaseStudies: CaseStudy[] = [
     ],
     resultPoints: [
       "3 lifecycle flows now live where there were effectively 0 working ones before",
-      "Early open rates across the new flows are already in the 35 to 50% range, in line with the campaign program's opens",
-      "Volumes are still small (each flow has seen well under 100 recipients so far), so this is a structural update, not a revenue result yet",
       "The campaign program's open-vs-click gap is the next thing being worked on now that the flow foundation is in place",
     ],
     gallery: [
@@ -430,14 +427,10 @@ const allCaseStudies: CaseStudy[] = [
     brand: "Lipo Beauty Tea",
     category: "Supplements",
     services: ["Email Marketing", "CRO"],
-    headline: "$26K from a single email campaign",
+    headline: "Seasonal email campaigns for a premium wellness tea brand",
     summary:
-      "Targeted Klaviyo campaigns and a refined checkout for a premium wellness tea brand, producing $26K from a single email campaign and open rates up to 43.61%.",
-    metrics: [
-      { value: "$26K", label: "From a single email campaign" },
-      { value: "+33.4%", label: "Conversion rate increase" },
-      { value: "-21.7%", label: "Reduced cart abandonment" },
-    ],
+      "Targeted Klaviyo campaigns and a refined checkout for a premium wellness tea brand, with Black Friday and Cyber Monday email design.",
+    metrics: [],
     logoInitial: "L",
     logo: { src: "/case-studies/lipo-beauty-tea/logo.png", width: 500, height: 157 },
     heroImage: {
@@ -459,28 +452,14 @@ const allCaseStudies: CaseStudy[] = [
       "Ran a Black Friday campaign built around a 40% discount code, with a customer review and benefit icons",
       "Ran a Cyber Monday buy-one-get-one-free campaign with a 24-hour countdown timer",
     ],
-    resultPoints: [
-      "$26K in revenue from a single email campaign",
-      "+33.4% conversion rate",
-      "-21.7% cart abandonment",
-      "+42% ROI",
-      "Open rates up to 43.61%",
-    ],
-    resultsImages: [
-      {
-        src: "/case-studies/lipo-beauty-tea/results-metrics.jpg",
-        alt: "Lipo Beauty Tea results: 33.4% conversion rate increase, 21.7% reduced cart abandonment, and a Klaviyo table of three campaigns with open rates of 37.32%, 41.67% and 43.61% and revenue of $6,127.50, $25,463.95 and $26,579.01",
-        width: 1640,
-        height: 924,
-      },
+    gallery: [
       {
         src: "/case-studies/lipo-beauty-tea/email-mockups.jpg",
         alt: "A collage of phone mockups showing the Lipo Beauty Tea Black Friday and Cyber Monday emails",
         width: 1640,
         height: 924,
+        caption: "The Black Friday and Cyber Monday emails on mobile",
       },
-    ],
-    gallery: [
       {
         src: "/case-studies/lipo-beauty-tea/email-last-chance.png",
         alt: "Lipo Beauty Tea last-chance email: Onze Lipo detox-thee vliegt de deur uit, with a 40% discount code button and three benefit icons",
@@ -506,14 +485,10 @@ const allCaseStudies: CaseStudy[] = [
     brand: "Feno",
     category: "Oral Care",
     services: ["Email Marketing", "Email Template Design"],
-    headline: "A 59.5% open rate and a 22.5% lift in click through rate",
+    headline: "Email flows and template design for an AI driven oral health brand",
     summary:
-      "Klaviyo email flows and template design for an AI-driven oral health brand, reaching a 59.5% open rate and a 22.5% lift in click-through rate.",
-    metrics: [
-      { value: "59.5%", label: "Open rate" },
-      { value: "+22.5%", label: "CTR lift" },
-      { value: "+18.3%", label: "Revenue per email" },
-    ],
+      "Klaviyo email flows and template design for an AI-driven oral health brand, including the Smartbrush setup and tips emails.",
+    metrics: [],
     logoInitial: "F",
     logo: { src: "/case-studies/feno/logo.svg", width: 525, height: 164 },
     heroImage: {
@@ -535,33 +510,14 @@ const allCaseStudies: CaseStudy[] = [
       "Designed a setup email that walks new customers through getting their brush running in 5 minutes, with app store download buttons",
       "Designed a follow-up email with tips for getting more from the brush and the Feno app, including a pro tip and a call to action to see it in the app",
     ],
-    resultPoints: [
-      "59.5% open rate and 3.86% click rate across 180,615 recipients over 30 days",
-      "22.5% lift in click-through rate",
-      "18.3% increase in revenue per email",
-      "0.59% bounce rate, 0.29% unsubscribe rate, and 0.01% spam complaint rate",
-    ],
-    resultsImages: [
-      {
-        src: "/case-studies/feno/results-metrics.jpg",
-        alt: "Feno results summary: 59.5% open rate, 18.3% increase in revenue per email, 22.5% CTR boost, and Klaviyo key metrics for the past 30 days",
-        width: 1640,
-        height: 924,
-      },
+    gallery: [
       {
         src: "/case-studies/feno/email-mockups.jpg",
         alt: "A collage of phone mockups showing Feno emails, including the Smartbrush setup steps and the Mastering Your Brushing Experience tips",
         width: 1640,
         height: 924,
+        caption: "The Smartbrush setup and tips emails on mobile",
       },
-      {
-        src: "/case-studies/feno/key-metrics.jpg",
-        alt: "Klaviyo key metrics for Feno over 30 days: 59.5% open rate, 3.86% click rate, 0.59% bounce rate, 0.29% unsubscribe rate, 0.01% spam complaint rate, 180,615 total recipients",
-        width: 1640,
-        height: 924,
-      },
-    ],
-    gallery: [
       {
         src: "/case-studies/feno/email-setup.png",
         alt: "Feno setup email: Get ready for the smartest brush of your life, with five steps to set up the Smartbrush in 5 minutes",
@@ -587,14 +543,10 @@ const allCaseStudies: CaseStudy[] = [
     brand: "Streaky Academy",
     category: "Online Courses",
     services: ["Email Marketing", "CRO"],
-    headline: "$75K from email on $242K in total revenue",
+    headline: "Email design for an online course platform",
     summary:
-      "Targeted Klaviyo campaigns and a streamlined enrollment funnel for an online course platform, helping drive $242K in total revenue with $75K attributed to email.",
-    metrics: [
-      { value: "$242K", label: "Total revenue" },
-      { value: "$75K", label: "Attributed to email (31%)" },
-      { value: "+52.6%", label: "Enrollment growth" },
-    ],
+      "Targeted Klaviyo campaigns and a streamlined enrollment funnel for an online course platform, with welcome, social proof and comparison emails designed from scratch.",
+    metrics: [],
     logoInitial: "S",
     logo: { src: "/case-studies/streaky-academy/logo.png", width: 600, height: 88 },
     heroImage: {
@@ -617,35 +569,14 @@ const allCaseStudies: CaseStudy[] = [
       "Designed a social proof email built on the 4.91 out of 5 rating from 5,000+ students, with customer reviews",
       "Designed a comparison email setting Streaky Academy against competitors, with course recommendations and the welcome code",
     ],
-    resultPoints: [
-      "$242K total revenue, up 29% on the previous period",
-      "$75K attributed revenue, 31% of the total and up 18% on the previous period",
-      "$44,952 of attributed revenue from flows and $30,213 from campaigns",
-      "+52.6% enrollments",
-      "-24.1% bounce rate",
-      "+34% course completions",
-    ],
-    resultsImages: [
-      {
-        src: "/case-studies/streaky-academy/results-metrics.jpg",
-        alt: "Streaky Academy results: 52.6% enrollment growth, 24.1% bounce rate reduction, 34% boost in course completions, and a Klaviyo business performance summary showing $242,115.35 total revenue and $75,164.69 attributed revenue",
-        width: 1640,
-        height: 924,
-      },
+    gallery: [
       {
         src: "/case-studies/streaky-academy/email-mockups.jpg",
         alt: "A collage of phone mockups showing Streaky Academy emails, including the welcome, social proof, and course recommendation designs",
         width: 1640,
         height: 924,
+        caption: "The welcome, social proof and course recommendation emails on mobile",
       },
-      {
-        src: "/case-studies/streaky-academy/revenue-summary.jpg",
-        alt: "Klaviyo business performance summary for Apr 27 to May 27, 2024: $242,115.35 total revenue up 29%, and $75,164.69 attributed revenue, 31.04% of total, up 18%, split across campaigns, flows, email and SMS",
-        width: 1640,
-        height: 924,
-      },
-    ],
-    gallery: [
       {
         src: "/case-studies/streaky-academy/email-welcome.png",
         alt: "Streaky Academy welcome email: Take 10% off your first order with code WELCOME10, followed by the most popular courses",
@@ -671,14 +602,10 @@ const allCaseStudies: CaseStudy[] = [
     brand: "CannonBalm",
     category: "Wellness",
     services: ["Email Marketing", "Popups"],
-    headline: "$32.8K from email on $96.7K in total revenue",
+    headline: "A rebuilt Klaviyo strategy for a natural pain relief brand",
     summary:
-      "A rebuilt Klaviyo strategy for an Australian natural pain relief brand: targeted popups, optimized post-purchase flows, and win-back campaigns that helped drive $96.7K in total revenue, with $32.8K attributed to email.",
-    metrics: [
-      { value: "$96.7K", label: "Total revenue" },
-      { value: "$32.8K", label: "Attributed to email" },
-      { value: "3.7K", label: "Leads from popups" },
-    ],
+      "A rebuilt Klaviyo strategy for an Australian natural pain relief brand: targeted popups, optimized post-purchase flows, win-back campaigns and a set of designed launch and offer emails.",
+    metrics: [],
     logoInitial: "C",
     logo: { src: "/case-studies/cannonbalm/logo.webp", width: 235, height: 42 },
     heroImage: {
@@ -706,40 +633,19 @@ const allCaseStudies: CaseStudy[] = [
       "Designed a tiered discount email offering 10% off and 20% off with free shipping",
       "Designed a social proof email built on verified customer reviews",
     ],
-    resultPoints: [
-      "$96.7K total revenue, up 39% on the previous period",
-      "$32.8K attributed to email, 34% of total revenue and up 77% on the previous period",
-      "$20.5K of attributed revenue from flows and $12.3K from campaigns",
-      "3.7K leads generated through popups",
-      "47% lift in email engagement",
-      "38% conversion increase",
-    ],
-    resultsImages: [
-      {
-        src: "/case-studies/cannonbalm/results-metrics.jpg",
-        alt: "CannonBalm results: 47% increase in engagement, 3.7K generated from popups, 38% customer retention boost, and a Klaviyo business performance summary showing $96,717 total revenue and $32,847 attributed revenue",
-        width: 1640,
-        height: 924,
-      },
-      {
-        src: "/case-studies/cannonbalm/email-mockups.jpg",
-        alt: "A collage of phone mockups showing CannonBalm emails, including Start The Year Strong, Superfruits For Superheroes, and customer reviews",
-        width: 1640,
-        height: 924,
-      },
-      {
-        src: "/case-studies/cannonbalm/revenue-summary.jpg",
-        alt: "Klaviyo business performance summary for Apr 27 to May 27, 2024: $96,717 total revenue up 39%, and $32,847 attributed revenue, 33.96% of total, up 77%, split across campaigns and flows",
-        width: 1640,
-        height: 924,
-      },
-    ],
     clientReview: {
       quote:
         "The team did a great job. I found their communication was excellent and any problems that were encountered was dealt with in a pleasant and ethical way that was good for both parties. I had an excellent experience and was pleased with the results and I will be using them for future projects and recommend this team if you are looking for a hard working honest and reliable team to hire on upwork",
       name: "Rohan",
     },
     gallery: [
+      {
+        src: "/case-studies/cannonbalm/email-mockups.jpg",
+        alt: "A collage of phone mockups showing CannonBalm emails, including Start The Year Strong, Superfruits For Superheroes, and customer reviews",
+        width: 1640,
+        height: 924,
+        caption: "The launch, offer and social proof emails on mobile",
+      },
       {
         src: "/case-studies/cannonbalm/email-ultimate.jpg",
         alt: "CannonBalm email: The Ultimate 120ml is here, an exclusive limited-time release for existing customers",
@@ -765,14 +671,10 @@ const allCaseStudies: CaseStudy[] = [
     brand: "BWLL",
     category: "Wellness",
     services: ["Email Marketing"],
-    headline: "$75K from email on $187K in total revenue",
+    headline: "Email design built on real customer stories",
     summary:
-      "A Klaviyo revamp built around real customer stories and exclusive offers for an Australian nasal strip brand, generating $187K in total revenue with $75K attributed to email.",
-    metrics: [
-      { value: "$187K", label: "Total revenue" },
-      { value: "$75K", label: "Attributed to email" },
-      { value: "+54.2%", label: "Repeat purchases" },
-    ],
+      "A Klaviyo revamp built around real customer stories and exclusive offers for an Australian nasal strip brand, with welcome, discount reminder and customer stories emails designed from scratch.",
+    metrics: [],
     logoInitial: "B",
     logo: { src: "/case-studies/bwll/logo.svg", width: 383, height: 161 },
     heroImage: {
@@ -793,28 +695,6 @@ const allCaseStudies: CaseStudy[] = [
       "Designed a welcome email introducing the brand with a first-order discount code",
       "Designed a discount reminder email with a struggle-versus-relief comparison and a buy one get one free offer",
       "Designed a customer stories email with real reviews and a comparison of BWLL against other strips",
-    ],
-    resultPoints: [
-      "$187K total revenue, up 202% on the previous period",
-      "$75K attributed to email, 40% of total revenue and up 783% on the previous period",
-      "$68.5K of attributed revenue from flows and $6.9K from campaigns",
-      "+28% click-through rate",
-      "+54.2% repeat purchases",
-      "+35.7% conversion rate",
-    ],
-    resultsImages: [
-      {
-        src: "/case-studies/bwll/results-metrics.jpg",
-        alt: "BWLL results: 28% boost in CTR, 35.7% conversion rate increase, 54.2% boost in repeat purchases, and a Klaviyo business performance summary showing $187,156.95 total revenue and $75,377.60 attributed revenue",
-        width: 1640,
-        height: 924,
-      },
-      {
-        src: "/case-studies/bwll/revenue-summary.jpg",
-        alt: "Klaviyo business performance summary for Jan 1 to May 31, 2024: $187,156.95 total revenue up 202%, and $75,377.60 attributed revenue, 40.28% of total, up 783%, split across campaigns and flows",
-        width: 1640,
-        height: 924,
-      },
     ],
     gallery: [
       {
@@ -906,7 +786,6 @@ const allCaseStudies: CaseStudy[] = [
       "A full funnel conversion program for a Shopify scrubs brand, using a structured testing roadmap from landing page to checkout to take monthly revenue from $32K to $60K.",
     metrics: [
       { value: "$60K", label: "Monthly revenue, up from $32K" },
-      { value: "+87.5%", label: "Monthly revenue growth" },
       { value: "4 stages", label: "Funnel stages optimized" },
     ],
     logoInitial: "M",

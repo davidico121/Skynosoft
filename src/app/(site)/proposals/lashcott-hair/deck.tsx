@@ -505,7 +505,7 @@ const slides: SlideDef[] = [
     ),
   },
   {
-    title: "Novaya: from one flow to full lifecycle",
+    title: "Menswear brand: from one flow to full lifecycle",
     tone: "paper",
     body: (
       <>
@@ -514,17 +514,14 @@ const slides: SlideDef[] = [
         </R>
         <div className={s.split}>
           <div className={s.stack}>
-            <R i={1}>
-              <Image src={`${IMG}/novaya-logo.png`} alt="Novaya" width={113} height={30} className={s.logo} />
-            </R>
             <R as="h2" i={2} className={s.h2}>
-              Novaya: from one flow to <i>full lifecycle</i>.
+              Menswear brand: from one flow to <i>full lifecycle</i>.
             </R>
             <R i={3} className={s.stats}>
               <div className={s.st}>
-                <p className={s.sv}>$173,929</p>
+                <p className={s.sv}>$173K</p>
                 <p className={s.p} style={{ color: "var(--ink)" }}>
-                  Revenue from the welcome flow alone, across 80,000+ recipients
+                  Revenue from one welcome flow
                 </p>
               </div>
               <div className={s.st}>
@@ -546,31 +543,18 @@ const slides: SlideDef[] = [
             </R>
           </div>
           <div className={s.stack}>
-            <R i={3}>
-              <Image
-                src={`${IMG}/novaya-chart.png`}
-                alt="Flow revenue by stage: Welcome $173,929, Cart and Checkout $88,179, Browse $20,773, Post-Purchase $7,966, Winback $434"
-                width={1300}
-                height={700}
-                sizes="(min-width: 900px) 520px, 100vw"
-                className={s.media}
-              />
-            </R>
             <R i={4} className={s.strip}>
-              <Image src={`${IMG}/novaya-email-1.jpg`} alt="Novaya campaign email" width={390} height={375} sizes="160px" />
-              <Image src={`${IMG}/novaya-email-2.jpg`} alt="Novaya Black Friday email: up to 65% off" width={312} height={300} sizes="160px" />
-              <Image src={`${IMG}/novaya-email-3.jpg`} alt="Novaya VIP golden ticket email" width={312} height={300} sizes="160px" />
+              <Image src={`${IMG}/novaya-email-1.jpg`} alt="Menswear brand campaign email" width={390} height={375} sizes="160px" />
+              <Image src={`${IMG}/novaya-email-2.jpg`} alt="Menswear brand Black Friday email" width={312} height={300} sizes="160px" />
+              <Image src={`${IMG}/novaya-email-3.jpg`} alt="Menswear brand VIP golden ticket email" width={312} height={300} sizes="160px" />
             </R>
           </div>
         </div>
-        <R as="p" i={5} className={s.small}>
-          Source: Klaviyo flow performance report
-        </R>
       </>
     ),
   },
   {
-    title: "BWLL: $75K from email, 40% of revenue",
+    title: "BWLL: email design built on real customer stories",
     tone: "paper",
     body: (
       <>
@@ -583,27 +567,7 @@ const slides: SlideDef[] = [
               <Image src={`${IMG}/bwll-logo.png`} alt="BWLL" width={71} height={30} className={s.logo} />
             </R>
             <R as="h2" i={2} className={s.h2}>
-              BWLL: $75K from email, <i>40% of revenue</i>.
-            </R>
-            <R i={3} className={s.stats}>
-              <div className={s.st}>
-                <p className={s.sv}>$75K</p>
-                <p className={s.p} style={{ color: "var(--ink)" }}>
-                  Attributed to email, 40% of total revenue and up 783%
-                </p>
-              </div>
-              <div className={s.st}>
-                <p className={s.sv}>$187K</p>
-                <p className={s.p} style={{ color: "var(--ink)" }}>
-                  Total revenue, Jan to May 2024, up 202% on the previous period
-                </p>
-              </div>
-              <div className={s.st}>
-                <p className={s.sv}>+54.2%</p>
-                <p className={s.p} style={{ color: "var(--ink)" }}>
-                  Repeat purchases, with click-through up 28%
-                </p>
-              </div>
+              BWLL: email design built on <i>real customer stories</i>.
             </R>
             <R as="p" i={4} className={s.small}>
               An Australian nasal strip brand that struggled to turn visitors into repeat customers. We revamped its
@@ -611,16 +575,6 @@ const slides: SlideDef[] = [
             </R>
           </div>
           <div className={s.stack}>
-            <R i={3}>
-              <Image
-                src={`${IMG}/bwll-klaviyo.jpg`}
-                alt="Klaviyo summary, Jan 1 to May 31, 2024: $187,156.95 total revenue, $75,377.60 attributed (40.28%)"
-                width={1640}
-                height={720}
-                sizes="(min-width: 900px) 520px, 100vw"
-                className={s.media}
-              />
-            </R>
             <R i={4} className={s.strip}>
               <Image src={`${IMG}/bwll-email-1.jpg`} alt="BWLL email: Real stories, real results" width={520} height={660} sizes="160px" />
               <Image src={`${IMG}/bwll-email-2.jpg`} alt="BWLL email: The difference BWLL tape makes" width={520} height={660} sizes="160px" />
@@ -628,9 +582,6 @@ const slides: SlideDef[] = [
             </R>
           </div>
         </div>
-        <R as="p" i={5} className={s.small}>
-          Source: Klaviyo business performance summary, Jan 1 to May 31, 2024
-        </R>
       </>
     ),
   },

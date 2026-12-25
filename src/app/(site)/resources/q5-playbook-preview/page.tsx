@@ -58,8 +58,8 @@ export default function Q5PreviewPage() {
               />
               <p className="font-body text-base text-foreground-muted text-pretty">
                 I&apos;m David Owoeye, a DTC Shopify CRO and Klaviyo retention specialist. For Canbat,
-                one email made $50K, and email drove $193K that month. On Medgear&apos;s website,
-                conversions went up 2.2X.
+                one email made $50K, and email drove $193K that month. For Medgear, monthly
+                revenue grew from $32K to $60K.
               </p>
             </div>
           </Reveal>

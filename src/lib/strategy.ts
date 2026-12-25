@@ -280,7 +280,7 @@ export const strategyPitches: StrategyPitch[] = [
         },
       ],
     },
-    proofHeading: "A dormant list, then $32.8K from email: the same fix",
+    proofHeading: "A dormant list, then a rebuilt email strategy: the same fix",
     caseStudySlugs: ["bwll", "cannonbalm"],
     reviewFromCaseStudy: "cannonbalm",
     tagline:
@@ -680,7 +680,7 @@ export const strategyPitches: StrategyPitch[] = [
         },
       ],
     },
-    proofHeading: "$26K from a single email campaign: the same fix, applied here",
+    proofHeading: "Seasonal email campaigns that sell: the same fix, applied here",
     caseStudySlugs: ["lipo-beauty-tea", "cannonbalm"],
     reviewFromCaseStudy: "cannonbalm",
     tagline:
@@ -1135,7 +1135,7 @@ export const strategyPitches: StrategyPitch[] = [
         },
       ],
     },
-    proofHeading: "$75K attributed to email from one welcome flow done right: the same opportunity sitting in your inbox right now",
+    proofHeading: "Email design built on real customer stories: the same opportunity sitting in your inbox right now",
     caseStudySlugs: ["bwll", "cannonbalm"],
     reviewFromCaseStudy: "cannonbalm",
     tagline:
@@ -1352,7 +1352,7 @@ export const strategyPitches: StrategyPitch[] = [
         { value: "BFCM", label: "Target window to have it all live before peak traffic" },
       ],
     },
-    proofHeading: "3.7K leads from one real popup, $32.8K from email: the same fix",
+    proofHeading: "Popups that grow the list and win-back emails that bring people back: the same fix",
     caseStudySlugs: ["cannonbalm", "bwll"],
     reviewFromCaseStudy: "cannonbalm",
     tagline:
