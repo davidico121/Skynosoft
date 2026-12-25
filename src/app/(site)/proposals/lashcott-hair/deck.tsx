@@ -491,7 +491,7 @@ const slides: SlideDef[] = [
           <R i={4} className={`${s.card} ${s.caseRow}`}>
             <Image src="/case-studies/afrocenchix/logo.svg" alt="Afrocenchix" width={150} height={37} />
             <p className={s.p} style={{ flex: "1 1 260px" }}>
-              <b style={{ color: "var(--ink)" }}>+23% add-to-cart rate and $47K in 60 days</b> for Afrocenchix, a vegan
+              <b style={{ color: "var(--ink)" }}>A Shopify redesign and CRO sprint</b> for Afrocenchix, a vegan
               haircare brand for Afro, coily and curly hair.
             </p>
           </R>

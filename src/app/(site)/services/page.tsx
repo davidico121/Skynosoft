@@ -80,12 +80,12 @@ export default function ServicesPage() {
                 </Link>
                 <p className="max-w-[420px] font-body text-base text-foreground-muted text-pretty">
                   <Link
-                    href="/case-studies/afrocenchix"
+                    href="/case-studies/medgear"
                     className={`font-semibold text-foreground underline underline-offset-4 hover:text-primary-soft ${FOCUS}`}
                   >
-                    Afrocenchix
+                    Medgear
                   </Link>{" "}
-                  saw a 23% lift in add to cart rate in a 60 day sprint.
+                  grew monthly revenue from $32K to $60K.
                 </p>
               </div>
             </Reveal>

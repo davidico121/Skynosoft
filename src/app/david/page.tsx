@@ -119,7 +119,7 @@ export default function DavidPortfolioPage() {
                     <ArrowSquareOut size={18} weight="bold" className="ml-2" aria-hidden />
                   </a>
                   <p className="max-w-[420px] font-body text-base text-foreground-muted text-pretty">
-                    Afrocenchix saw a +23% lift in add to cart rate from a 60 day CRO sprint.
+                    Medgear grew monthly revenue from $32K to $60K.
                   </p>
                 </div>
               </Reveal>

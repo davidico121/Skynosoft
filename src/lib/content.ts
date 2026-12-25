@@ -274,14 +274,10 @@ const allCaseStudies: CaseStudy[] = [
     brand: "Afrocenchix",
     category: "Haircare",
     services: ["Website Redesign", "CRO"],
-    headline: "+23% add to cart rate in a 60 day CRO sprint",
+    headline: "A Shopify redesign and CRO sprint for a premium vegan haircare brand",
     summary:
       "A 60-day CRO sprint and Shopify redesign for a premium vegan haircare brand, built around clearer product discovery and stronger brand storytelling.",
-    metrics: [
-      { value: "+23%", label: "Add-to-cart rate" },
-      { value: "$47K", label: "Revenue from the sprint" },
-      { value: "60 days", label: "CRO sprint length" },
-    ],
+    metrics: [],
     logoInitial: "A",
     logo: { src: "/case-studies/afrocenchix/logo.svg", width: 636, height: 158 },
     heroImage: {
@@ -301,10 +297,6 @@ const allCaseStudies: CaseStudy[] = [
       "Ran a full Shopify redesign as a 60-day CRO sprint",
       "Built a clean, modern responsive design on custom Shopify templates",
       "Improved product discoverability and load performance",
-    ],
-    resultPoints: [
-      "+23% add-to-cart rate over the 60-day sprint",
-      "$47K in revenue from the sprint",
     ],
     clientReview: {
       quote:
@@ -337,14 +329,10 @@ const allCaseStudies: CaseStudy[] = [
     brand: "Heron Cycling",
     category: "Activewear",
     services: ["Website Redesign", "CRO"],
-    headline: "+42% revenue growth in a 90 day partnership",
+    headline: "A conversion focused Shopify store for a performance cycling brand",
     summary:
       "A 90-day partnership building a conversion-focused Shopify store for a performance cycling brand, designed to match its bold identity while cutting abandonment.",
-    metrics: [
-      { value: "+42%", label: "Revenue growth" },
-      { value: "-26%", label: "Abandonment rate" },
-      { value: "90 days", label: "Partnership length" },
-    ],
+    metrics: [],
     logoInitial: "H",
     heroImage: {
       src: "/case-studies/heron-cycling/hero.png",
@@ -363,10 +351,6 @@ const allCaseStudies: CaseStudy[] = [
       "Designed a conversion-focused Shopify store around the brand's bold identity",
       "Built the homepage as a hero, a brand story section, a featured product collection, and an email signup",
       "Built dedicated landing page sections for featured jerseys and collections",
-    ],
-    resultPoints: [
-      "+42% revenue growth over the 90-day partnership",
-      "-26% abandonment rate",
     ],
     clientReview: {
       quote:
