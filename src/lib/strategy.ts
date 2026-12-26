@@ -1541,7 +1541,7 @@ export const strategyPitches: StrategyPitch[] = [
         { value: "BFCM", label: "Target window to have it all live before peak traffic" },
       ],
     },
-    proofHeading: "0 to 3 live flows for one fashion brand: the same fix",
+    proofHeading: "1 to 6 live flows for one fashion brand: the same fix",
     caseStudySlugs: ["maxsleek", "afrocenchix"],
     reviewFromCaseStudy: "afrocenchix",
     tagline:
