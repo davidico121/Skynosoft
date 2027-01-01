@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
     return [
       // Pitch showcases: one self contained static page each, in public/showcase/<brand>/.
       { source: "/showcase/dang", destination: "/showcase/dang/index.html" },
+      { source: "/showcase/phasepop", destination: "/showcase/phasepop/index.html" },
       // Repeat Buyer Calculator (Small Store, Steady Sales bundle): one self contained static page, noindex.
       { source: "/resources/repeat-buyer-calculator", destination: "/resources/repeat-buyer-calculator/index.html" },
     ];
